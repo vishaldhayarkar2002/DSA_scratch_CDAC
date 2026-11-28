@@ -1,3 +1,14 @@
+# Finding the most frequent element
+
+freq = Counter([1, 2, 2, 3, 3, 3])
+
+element, count = freq.most_common(1)[0]
+
+print(element)
+print(count)
+
+# ------------------------------------
+
 from collections import Counter
 
 def topKFrequent_brute(nums, k):
@@ -45,3 +56,4 @@ def topKFrequent(nums, k):
                 return result
 
     return result
+
