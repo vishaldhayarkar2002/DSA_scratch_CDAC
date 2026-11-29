@@ -142,3 +142,32 @@ parts = []
 for c in s:
     parts.append(c.upper())
 res = "".join(parts)
+
+# --------------------------------------------------------------------------------------------------
+# ALIAS — same object
+a = [1, 2, 3]
+b = a
+b[0] = 99
+print(a)        # [99, 2, 3]
+
+# SHALLOW COPY — new outer list, shared inner objects
+a = [[1, 2], [3, 4]]
+b = a.copy()        # or a[:] or list(a)
+b[0][0] = 99
+print(a)            # [[99, 2], [3, 4]]  ← inner list shared!
+
+# DEEP COPY — fully independent
+import copy
+b = copy.deepcopy(a)
+b[0][0] = 99
+print(a)            # [[1, 2], [3, 4]]  ← unchanged
+
+# --------------------------------------------------------------------------------------------------
+
+# Why: removing shifts indices; the iterator skips elements.
+# Fix:
+
+nums = [x for x in nums if x % 2 != 0]
+# or iterate over a copy
+for x in nums[:]:
+    ...
